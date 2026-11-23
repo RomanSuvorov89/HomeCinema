@@ -607,6 +607,12 @@ def allowed_origin(handler):
     parsed = urlparse(origin)
     hosts = {urlparse('http://' + handler.headers.get('Host', '')).hostname}
     hosts.update(urlparse(os.environ.get(k, '')).hostname for k in ('PUBLIC_LAMPAC_URL', 'PUBLIC_RECOMMENDER_URL', 'LAMPAC_URL'))
+    # Preserve explicitly configured aliases when the TV uses the LAN address.
+    for value in os.environ.get('PUBLIC_CLIENT_ORIGINS','').split(','):
+        alias=urlparse(value.strip())
+        if (alias.scheme in ('http','https') and alias.hostname and not alias.username
+                and alias.path in ('','/') and not alias.query and not alias.fragment):
+            hosts.add(alias.hostname)
     loopback={'localhost','127.0.0.1','::1'}
     if hosts & loopback:
         hosts.update(loopback)

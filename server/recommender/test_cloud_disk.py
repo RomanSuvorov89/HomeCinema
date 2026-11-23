@@ -1,3 +1,4 @@
+import os
 import copy
 import hashlib
 import json
@@ -360,6 +361,18 @@ class CloudTest(unittest.TestCase):
         self.assertEqual(json.loads(secondary.read_text())['profile_id'],other)
         wake.assert_called_once_with(other)
         self.assertFalse((report_dir/'ratings.json').exists())
+
+    def test_explicit_browser_alias_is_preserved_on_lan(self):
+        class H: headers={'Origin':'http://cinema.home:9118','Host':'192.168.50.2:9120'}
+        with patch.dict(os.environ,{'PUBLIC_CLIENT_ORIGINS':'http://cinema.home:9118,http://localhost:9118'}):
+            self.assertTrue(cloud.allowed_origin(H()))
+            H.headers['Origin']='http://cinema.home.evil.example:9118'
+            self.assertFalse(cloud.allowed_origin(H()))
+            H.headers['Origin']='http://localhost:9118'
+            self.assertTrue(cloud.allowed_origin(H()))
+        H.headers['Origin']='http://evil.example'
+        with patch.dict(os.environ,{'PUBLIC_CLIENT_ORIGINS':'http://evil.example/path,http://bad@evil.example'}):
+            self.assertFalse(cloud.allowed_origin(H()))
 
     def test_http_routes_reject_foreign_origin_and_do_not_expose_secrets(self):
         from http.server import HTTPServer, BaseHTTPRequestHandler
