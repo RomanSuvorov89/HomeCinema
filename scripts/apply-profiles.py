@@ -28,7 +28,7 @@ def apply(target, lampainit, ref):
     base=match[1]
     if not re.fullmatch(r'https?://[^\s\x22\x27\\]+',base):raise ValueError('Invalid existing URL')
     names=['kp_sync.py','profiles.py','profiles-client.js.template','kinopoisk.js.template',
-           'client-bootstrap.js.template','install.py','test_profiles.py','facts.py','cloud_disk.py','cloud_sync.py','connections.py','requirements-cloud.txt','test_cloud_disk.py','test_cloud_hourly.py','home_cache.py','review_api.py']
+           'client-bootstrap.js.template','auto-subtitles.js','subtitle-mpv.lua','subtitle_service.py','install.py','test_profiles.py','facts.py','cloud_disk.py','cloud_sync.py','connections.py','requirements-cloud.txt','test_cloud_disk.py','test_cloud_hourly.py','home_cache.py','review_api.py']
     with tempfile.TemporaryDirectory() as temp:
         work=Path(temp)
         for name in names:
@@ -63,7 +63,7 @@ def apply(target, lampainit, ref):
             destination=name.removesuffix('.template')
             changes[target/destination]=(work/name).read_text().replace('__RECOMMENDER_PUBLIC_URL__',base)
         docker=(target/'Dockerfile').read_text()
-        for name in ('profiles.py','profiles-client.js','test_profiles.py','facts.py','cloud_disk.py','cloud_sync.py','connections.py','requirements-cloud.txt','test_cloud_disk.py','test_cloud_hourly.py'):
+        for name in ('subtitle_service.py','auto-subtitles.js','subtitle-mpv.lua','profiles.py','profiles-client.js','test_profiles.py','facts.py','cloud_disk.py','cloud_sync.py','connections.py','requirements-cloud.txt','test_cloud_disk.py','test_cloud_hourly.py'):
             if not re.search(r'^COPY\s+[^\n]*\b'+re.escape(name)+r'\b',docker,re.M):
                 anchor='WORKDIR /app'
                 if anchor not in docker:raise ValueError('Unsupported Dockerfile')

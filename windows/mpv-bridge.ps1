@@ -121,6 +121,18 @@ function Start-Mpv {
         "--start=$Start"
     )
 
+    if ($Request.subtitleContext -and $Request.subtitleContext.server -match '^https?://' -and
+        $Request.subtitleContext.query -match '^[A-Za-z0-9%&=._~-]+$') {
+        $SubtitleScript = Join-Path $AppDirectory 'subtitle-mpv.lua'
+        if (Test-Path -LiteralPath $SubtitleScript) {
+            $Server = ([string]$Request.subtitleContext.server).Replace('"','%22').Replace(',','%2C')
+            $Query = [string]$Request.subtitleContext.query
+            $Auto = if ($Request.subtitleContext.auto -eq $true) { 'yes' } else { 'no' }
+            $Arguments += "`"--script=$SubtitleScript`""
+            $Arguments += "`"--script-opts=homecinema_subtitles-server=$Server,homecinema_subtitles-query=$Query,homecinema_subtitles-auto=$Auto`""
+        }
+    }
+
     if ($Fullscreen) {
         $Arguments += '--fs'
     }

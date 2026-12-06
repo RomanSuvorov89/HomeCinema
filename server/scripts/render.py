@@ -45,8 +45,10 @@ def render():
     for name in ('client-defaults.js', 'kinopoisk.js', 'client-bootstrap.js', 'profiles-client.js'):
         rendered[name] = (rec / (name + '.template')).read_text().replace('__RECOMMENDER_PUBLIC_URL__', recommender).replace('__TORRSERVER_PUBLIC_URL__', torrserver)
     payload = []
-    for name in ('client-defaults.js', 'kinopoisk.js', 'track-memory.js'):
+    for name in ('client-defaults.js', 'kinopoisk.js', 'track-memory.js', 'auto-subtitles.js'):
         body = rendered.get(name) or (rec / name).read_text()
+        if name == 'auto-subtitles.js':
+            body = body.replace('/* HOME_CINEMA_SUBTITLE_LUA */ null', json.dumps((rec / 'subtitle-mpv.lua').read_text(), ensure_ascii=False))
         payload.append("try {\n" + body + "\n} catch(e) {report('" + name + "',e.stack || e.message);}")
         if name == 'kinopoisk.js':
             payload.append('window.romanEmbedded054 = !!window.romanKinopoiskStarted;')

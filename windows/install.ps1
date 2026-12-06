@@ -63,6 +63,9 @@ Copy-Item -LiteralPath (Join-Path $Root 'mpv-config\scripts\russian-full-subs.lu
 Copy-Item -LiteralPath (Join-Path $Root 'mpv-bridge.ps1') `
     -Destination (Join-Path $InstallDirectory 'mpv-bridge.ps1') -Force
 
+Copy-Item -LiteralPath (Join-Path $Root '..\server\recommender\subtitle-mpv.lua') `
+    -Destination (Join-Path $InstallDirectory 'subtitle-mpv.lua') -Force
+
 $origin = ([Uri]$ServerUrl).GetLeftPart([System.UriPartial]::Authority)
 $config = [ordered]@{
     port = 19777

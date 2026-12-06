@@ -110,7 +110,8 @@
         stopPolling(true);
         var payload = {
             url: url,
-            start: data.timeline ? Number(data.timeline.time || 0) : 0
+            start: data.timeline ? Number(data.timeline.time || 0) : 0,
+            subtitleContext: window.HomeCinemaSubtitles ? window.HomeCinemaSubtitles.bridgeContext(data) : null
         };
 
         fetch(API + '/play', {

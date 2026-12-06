@@ -30,7 +30,8 @@
       // Never reuse an episode-specific index to break an ambiguous match.
     }
     var candidates = tracks.filter(function (t) {
-      return language(t) === 'ru' && (kind !== 'sub' || !descriptor(t).forced);
+      return language(t) === 'ru' && (kind !== 'sub' || (!descriptor(t).forced &&
+        (!t.homecinema_downloaded || Lampa.Storage.field('homecinema_subtitles_auto') === true)));
     });
     function score(t) {
       var d = descriptor(t), value = 0;

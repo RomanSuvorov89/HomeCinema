@@ -2162,6 +2162,9 @@ class Handler(BaseHTTPRequestHandler):
         if profile_id != PROFILE_ID and path in ('/report.json', '/report.md', '/recommendations.json', '/recommendations.md', '/airing.json'):
             self.review_response(200, {'profile_id': profile_id, 'groups': [], 'items': []})
             return
+        from subtitle_service import handle as subtitle_request
+        if subtitle_request(self, DATA_FILE.parent / 'subtitles', direct_connection):
+            return
         if path == "/prediction-calibration.json":
             connection=direct_connection()
             try:
