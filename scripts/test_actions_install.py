@@ -15,7 +15,7 @@ class InstallActionsTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             target=Path(temporary)/'recommender';target.mkdir()
             rec=ROOT/'server/recommender'
-            for name in ('kp_sync.py','review_api.py','kinopoisk.js','install.py','client-defaults.js','client-bootstrap.js','track-memory.js','auto-subtitles.js','subtitle-mpv.lua'):
+            for name in ('kp_sync.py','review_api.py','kinopoisk.js','install.py','client-defaults.js','client-bootstrap.js','track-memory.js','auto-subtitles.js','subtitle-mpv.lua','torrent-metadata.js'):
                 shutil.copy2(rec/name,target/name)
             kp=target/'kp_sync.py'
             original=kp.read_text().replace('http://127.0.0.1:9118','http://existing-server:29118')+'\nCUSTOM_SETTING="preserve-me"\n'

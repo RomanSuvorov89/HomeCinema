@@ -17,7 +17,7 @@ class InstallerTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             directory=Path(folder);target=directory/'catalog';target.mkdir();(target/'data').mkdir()
             for name in ('kp_sync.py','kinopoisk.js','client-bootstrap.js','install.py','Dockerfile',
-                         'client-defaults.js','track-memory.js','auto-subtitles.js','subtitle-mpv.lua'):
+                         'client-defaults.js','track-memory.js','auto-subtitles.js','subtitle-mpv.lua','torrent-metadata.js'):
                 shutil.copy2(rec/name,target/name)
             server=target/'kp_sync.py';server.write_text(server.read_text().replace('PROFILE_ID = os.environ.get("KINOPOISK_PROFILE_ID", "")',
                 'PROFILE_ID = os.environ.get("KINOPOISK_PROFILE_ID", "987654")')+'\nCUSTOM_FLAG=True\n')

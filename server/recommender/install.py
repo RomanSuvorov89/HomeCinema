@@ -20,7 +20,7 @@ def install(target):
         pattern = r'/\* roman-' + name + r'-start \*/.*?/\* roman-' + name + r'-end \*/\n?'
         text = re.sub(pattern, '', text, flags=re.S)
     payload = []
-    for name in ('client-defaults.js', 'kinopoisk.js', 'track-memory.js', 'auto-subtitles.js'):
+    for name in ('client-defaults.js', 'kinopoisk.js', 'track-memory.js', 'auto-subtitles.js', 'torrent-metadata.js'):
         body = (root / name).read_text(encoding='utf-8')
         if name == 'auto-subtitles.js':
             body = body.replace('/* HOME_CINEMA_SUBTITLE_LUA */ null', json.dumps((root / 'subtitle-mpv.lua').read_text(), ensure_ascii=False))

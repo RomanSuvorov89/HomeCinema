@@ -11,7 +11,7 @@ COPY home_cache.py /app/home_cache.py
 COPY candidate_engine.py /app/candidate_engine.py
 COPY review_api.py /app/review_api.py
 COPY facts.py subtitle_service.py /app/
-COPY auto-subtitles.js subtitle-mpv.lua /app/
+COPY auto-subtitles.js subtitle-mpv.lua torrent-metadata.js torrent_metadata.py /app/
 COPY track_preferences.py /app/track_preferences.py
 COPY track-memory.js /app/track-memory.js
 COPY platform_corrections.json /app/platform_corrections.json
