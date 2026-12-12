@@ -608,8 +608,17 @@
       return item.pinned && item.card && !continueSuppressed(item.card);
     }).map(function(key){return choices[key].card;});
   }
+  function completedContinueEpisode(card) {
+    var release=releaseForCard(card);
+    return release?String(release.season)+':'+String(release.episode):'';
+  }
   function continueVisible(card) {
-    return !continueSuppressed(card) && (continueChoice(card).pinned || !caughtUpSeries(card));
+    if(continueSuppressed(card)) return false;
+    if(!caughtUpSeries(card)) return true;
+    var choice=continueChoice(card), episode=completedContinueEpisode(card);
+    // Explicitly re-adding an already completed show means waiting for new
+    // episodes. A pin created before completion never overrides completion.
+    return !!(choice.pinned && episode && choice.waitingFor===episode);
   }
   function saveContinueChoice(card,days) {
     var choices=Object.assign({},continueChoices()), prior=continueChoice(card);
@@ -620,7 +629,8 @@
         if(typeof card[key]==='string' || typeof card[key]==='number') saved[key]=card[key];
       });
     choices[continueKey(card)]={card:saved,pinned:days===0?true:!!prior.pinned,
-      until:days===0?0:days===-1?-1:Date.now()+days*86400000};
+      until:days===0?0:days===-1?-1:Date.now()+days*86400000,
+      waitingFor:days===0?(caughtUpSeries(card)?completedContinueEpisode(card):''):(prior.waitingFor || '')};
     Lampa.Storage.set('homecinema_continue_v1',choices);
     refreshContinueCards();
   }
